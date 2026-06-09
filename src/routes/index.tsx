@@ -8,6 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
+import { Sun, Moon } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
 import {
   ABILITIES, ABILITY_LABEL, ALIGNMENTS, RACES, CLASSES, BACKGROUNDS,
   STANDARD_ARRAY, POINT_BUY_COST, CANTRIPS_KNOWN, CLASS_API_SLUG, FULL_CASTER_SLOTS, HALF_CASTER_SLOTS, WARLOCK_SLOTS,
@@ -15,6 +17,7 @@ import {
 import type { Ability } from "@/lib/dnd/types";
 import { buildCharacterSheet, type BuildInput } from "@/lib/dnd/builder";
 import { fetchSpellsForClass, type ApiSpell } from "@/lib/dnd/spells";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -169,11 +172,23 @@ function Wizard() {
     URL.revokeObjectURL(url);
   }
 
+  const { resolvedTheme, setTheme } = useTheme();
+
   return (
     <div className="min-h-screen bg-background py-10 px-4">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto relative">
+        <div className="absolute right-0 top-0 -mt-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            aria-label="Alternar tema"
+          >
+            {resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+        </div>
         <header className="mb-8 text-center">
-          <h1 className="text-4xl font-bold tracking-tight">Gerador de Personagem D&amp;D 5e</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-foreground">Gerador de Personagem D&amp;D 5e</h1>
           <p className="text-muted-foreground mt-2">Siga os passos — as regras do livro do jogador são aplicadas automaticamente.</p>
           <div className="mt-4 flex justify-center gap-1">
             {Array.from({ length: totalSteps }).map((_, i) => (
