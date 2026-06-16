@@ -13,6 +13,7 @@ import { useTheme } from "@/hooks/use-theme";
 import {
   ABILITIES, ABILITY_LABEL, ALIGNMENTS, RACES, CLASSES, BACKGROUNDS,
   STANDARD_ARRAY, POINT_BUY_COST, CANTRIPS_KNOWN, CLASS_API_SLUG, FULL_CASTER_SLOTS, HALF_CASTER_SLOTS, WARLOCK_SLOTS,
+  CASTER_SUBCLASSES,
 } from "@/lib/dnd/data";
 import type { Ability } from "@/lib/dnd/types";
 import { buildCharacterSheet, type BuildInput } from "@/lib/dnd/builder";
@@ -118,15 +119,14 @@ function Wizard() {
 
   // Buscar magias da API quando classe é caster
   useEffect(() => {
-    if (!cls || cls.caster === "none") { setSpellList([]); return; }
+    if (!cls || (cls.caster === "none" && !CASTER_SUBCLASSES.includes(subclasseNome ?? ""))) { setSpellList([]); return; }
     const slug = CLASS_API_SLUG[cls.nome];
     if (!slug) return;
     setLoadingSpells(true);
-    fetchSpellsForClass(slug).then(list => {
+    fetchSpellsForClass(slug, subclasseNome).then(list => {
       setSpellList(list);
-      setLoadingSpells(false);
-    });
-  }, [cls]);
+    }).finally(() => setLoadingSpells(false));
+  }, [cls, subclasseNome]);
 
   // Pontos restantes do point buy
   const pointsUsed = useMemo(
@@ -154,7 +154,7 @@ function Wizard() {
   };
 
   const totalSteps = 8; // 0..7
-  const isCaster = cls && cls.caster !== "none";
+  const isCaster = (cls && cls.caster !== "none") || CASTER_SUBCLASSES.includes(subclasseNome ?? "");
 
   const finalAttrs = useMemo<Record<Ability, number>>(() => {
     if (method === "array") {
@@ -258,7 +258,7 @@ function Wizard() {
         </header>
 
         {/* Top Banner Ad */}
-        <div className="hidden md:flex flex-col items-center pb-4 px-4">
+        {/* <div className="hidden md:flex flex-col items-center pb-4 px-4">
           <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
           <div
             data-ad-slot="leaderboard-728x90"
@@ -266,10 +266,10 @@ function Wizard() {
           >
             728 x 90
           </div>
-        </div>
+        </div> */}
 
         {/* Top Banner Ad */}
-        <div className="flex md:hidden hidden flex-col items-center pb-4 px-4">
+        {/* <div className="flex md:hidden hidden flex-col items-center pb-4 px-4">
           <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
           <div
             data-ad-slot="leaderboard-728x90"
@@ -277,7 +277,7 @@ function Wizard() {
           >
             300 x 300
           </div>
-        </div>
+        </div> */}
 
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -549,7 +549,7 @@ function Wizard() {
                   {loadingSpells && <div className="text-sm text-muted-foreground">Carregando magias da API…</div>}
                   <div>
                     <p className="text-sm font-medium mb-1">Truques ({truques.length}/{cantripsKnown})</p>
-                    <p className="text-xs text-muted-foreground mb-2">Nomes em inglês vindos da API dnd5eapi.</p>
+                    <p className="text-xs text-muted-foreground mb-2">Selecione livremente {cantripsKnown} truques para seu personagem.</p>
                     <div className="max-h-48 overflow-auto border rounded-md p-2 grid grid-cols-2 gap-1">
                       {cantrips.map(s => {
                         const checked = truques.includes(s.name);
@@ -654,7 +654,7 @@ function Wizard() {
           {/* Sidebar */}
           <aside className="lg:col-span-4 space-y-6">
             {/* Sidebar Ad */}
-            <div className="flex flex-col items-center">
+            {/* <div className="flex flex-col items-center">
               <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
               <div
                 data-ad-slot="sidebar-300x250"
@@ -662,7 +662,7 @@ function Wizard() {
               >
                 300 x 250
               </div>
-            </div>
+            </div> */}
 
             {/* Build Summary */}
             <div className="bg-card border border-border rounded-xl p-6 shadow-xl">
@@ -703,7 +703,7 @@ function Wizard() {
             </div>
 
             {/* Secondary Ad */}
-            <div className="flex flex-col items-center">
+            {/* <div className="flex flex-col items-center">
               <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
               <div
                 data-ad-slot="sidebar-300x600"
@@ -711,7 +711,7 @@ function Wizard() {
               >
                 300 x 300
               </div>
-            </div>
+            </div> */}
           </aside>
         </div>
 

@@ -133,7 +133,7 @@ export const RACES: RaceDef[] = [
 export type Caster = "full" | "half" | "third" | "warlock" | "none";
 
 export interface ClassDef {
-  nome: string;
+  nome: keyof typeof CLASS_API_SLUG;
   dadoVida: number; // d6/8/10/12
   salvas: Ability[];
   atributoPrincipal: Ability[];
@@ -147,6 +147,11 @@ export interface ClassDef {
   subclasse: { nivel: number; opcoes: string[] };
   ataquePadrao?: { nome: string; ability: Ability; dano: string };
 }
+
+export const CASTER_SUBCLASSES = [
+  "Trapaceiro Arcano",
+  "Cavaleiro Arcano",
+]
 
 export const CLASSES: ClassDef[] = [
   {
@@ -372,7 +377,7 @@ export const CANTRIPS_KNOWN: Record<string, number[]> = {
 };
 
 // Mapeia nome de classe para slug da API dnd5eapi
-export const CLASS_API_SLUG: Record<string, string> = {
+export const CLASS_API_SLUG = {
   "Bárbaro": "barbarian",
   "Bardo": "bard",
   "Bruxo": "warlock",
