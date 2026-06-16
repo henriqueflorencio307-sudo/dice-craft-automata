@@ -17,6 +17,7 @@ import {
 import type { Ability } from "@/lib/dnd/types";
 import { buildCharacterSheet, type BuildInput } from "@/lib/dnd/builder";
 import { fetchSpellsForClass, type ApiSpell } from "@/lib/dnd/spells";
+import { fillSheet } from "@/lib/fillSheet/fillSheet";
 
 
 export const Route = createFileRoute("/")({
@@ -148,7 +149,7 @@ function Wizard() {
     return attrs;
   }, [method, attrs, arrayAssign]);
 
-  function handleDownload() {
+  async function handleDownload() {
     const sheet = buildCharacterSheet({
       nomePersonagem, nomeJogador, alinhamento, nivel,
       racaNome, subracaNome,
@@ -161,15 +162,27 @@ function Wizard() {
       idade, altura, peso, corOlhos, corPele, corCabelo,
       aparencia, historia,
       tracosPersonalidade: tracos, ideais, vinculos, fraquezas,
-    } satisfies BuildInput);
+    });
 
-    const blob = new Blob([JSON.stringify(sheet, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${nomePersonagem.replace(/\s+/g, "_") || "personagem"}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const response = await fetch('/ficha-dnd.pdf');
+      const pdfBytes = await response.arrayBuffer();
+      
+      const outputBytes = await fillSheet(pdfBytes, sheet);
+
+      const blob = new Blob([outputBytes as unknown as Uint8Array<ArrayBuffer>], {
+        type: "application/pdf",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${nomePersonagem.replace(/\s+/g, "_") || "ficha"}.pdf`;
+      a.click();
+      
+      URL.revokeObjectURL(url);
+    } catch(e) {
+      console.error(new Error("Erro ao buscar o PDF"))
+    }
   }
 
   const { resolvedTheme, setTheme } = useTheme();
