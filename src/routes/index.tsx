@@ -199,17 +199,6 @@ function Wizard() {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
-      {/* Top Banner Ad */}
-      <div className="hidden md:flex flex-col items-center pt-6 px-4">
-        <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
-        <div
-          data-ad-slot="leaderboard-728x90"
-          className="w-[728px] h-[90px] bg-muted/40 border border-border rounded flex items-center justify-center text-muted-foreground text-sm"
-        >
-          728 x 90
-        </div>
-      </div>
-
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
         <header className="flex flex-col md:flex-row items-center justify-between mb-10 gap-6">
@@ -239,6 +228,17 @@ function Wizard() {
             </Button>
           </div>
         </header>
+
+        {/* Top Banner Ad */}
+        <div className="hidden md:flex flex-col items-center pb-4 px-4">
+          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
+          <div
+            data-ad-slot="leaderboard-728x90"
+            className="w-[728px] h-[90px] bg-muted/40 border border-border rounded flex items-center justify-center text-muted-foreground text-sm"
+          >
+            728 x 90
+          </div>
+        </div>
 
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -653,7 +653,7 @@ function Wizard() {
             </div>
 
             {/* Promo */}
-            <div className="bg-gradient-to-br from-indigo-900/30 to-card border border-indigo-500/30 rounded-xl p-6">
+            <div className="bg-gradient-to-br from-indigo-900/30 to-card border border-indigo-500/30 rounded-xl p-6 hidden">
               <h4 className="font-bold mb-2">Mythrune Pro</h4>
               <p className="text-xs text-muted-foreground mb-4">
                 Exporte PDF, salve múltiplos personagens e remova anúncios.
