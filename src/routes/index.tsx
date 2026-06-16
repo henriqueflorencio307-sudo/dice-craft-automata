@@ -23,10 +23,26 @@ import { fillSheet } from "@/lib/fillSheet/fillSheet";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Gerador de Personagem D&D 5e" },
-      { name: "description", content: "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador e baixe a ficha em JSON." },
-      { property: "og:title", content: "Gerador de Personagem D&D 5e" },
-      { property: "og:description", content: "Crie personagens de D&D 5e automaticamente e exporte em JSON." },
+      { title: "Mythrune — Gerador de Personagem D&D 5e Automático" },
+      { name: "description", content: "Crie personagens de D&D 5e em minutos: escolha raça, classe e antecedente, e baixe a ficha pronta em PDF seguindo as regras do Livro do Jogador." },
+      { property: "og:title", content: "Mythrune — Gerador de Personagem D&D 5e" },
+      { property: "og:description", content: "Crie personagens de D&D 5e automaticamente e exporte a ficha pronta para jogar." },
+      { property: "og:url", content: "https://dice-craft-automata.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://dice-craft-automata.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Mythrune — Gerador de Personagem D&D 5e",
+          applicationCategory: "GameApplication",
+          operatingSystem: "Web",
+          inLanguage: "pt-BR",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+        }),
+      },
     ],
   }),
   component: Wizard,

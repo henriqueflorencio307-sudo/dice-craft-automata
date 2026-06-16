@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dice-craft-automata.lovable.app/sitemap.xml
