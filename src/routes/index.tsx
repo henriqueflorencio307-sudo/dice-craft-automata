@@ -217,7 +217,7 @@ function Wizard() {
     <div className="min-h-screen bg-background text-foreground font-sans">
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
-        <header className="flex flex-col md:flex-row items-center justify-between mb-4 gap-6">
+        <header className="flex flex-col md:flex-row items-center justify-between mb-4 md:mb-8 gap-6">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 bg-amber-600 rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(217,119,6,0.35)]">
               <svg className="w-9 h-9 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
@@ -692,7 +692,7 @@ function Wizard() {
             </div>
 
             {/* Promo */}
-            <div className="bg-gradient-to-br from-indigo-900/30 to-card border border-indigo-500/30 rounded-xl p-6 hidden">
+            {/* <div className="bg-gradient-to-br from-indigo-900/30 to-card border border-indigo-500/30 rounded-xl p-6 hidden">
               <h4 className="font-bold mb-2">Mythrune Pro</h4>
               <p className="text-xs text-muted-foreground mb-4">
                 Exporte PDF, salve múltiplos personagens e remova anúncios.
@@ -700,7 +700,7 @@ function Wizard() {
               <Button className="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase">
                 Em breve
               </Button>
-            </div>
+            </div> */}
 
             {/* Secondary Ad */}
             {/* <div className="flex flex-col items-center">
