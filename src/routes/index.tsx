@@ -638,7 +638,7 @@ function Wizard() {
                 </div>
 
                 {/* In-Content Ad */}
-                <div
+                {/* <div
                   data-ad-slot="in-content-rectangle"
                   className="bg-muted/30 border border-dashed border-border rounded-lg p-4 flex flex-col items-center"
                 >
@@ -646,7 +646,7 @@ function Wizard() {
                   <div className="w-full h-20 flex items-center justify-center text-muted-foreground text-sm italic">
                     Espaço publicitário
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </main>
