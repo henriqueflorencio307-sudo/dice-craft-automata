@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
@@ -187,36 +187,90 @@ function Wizard() {
 
   const { resolvedTheme, setTheme } = useTheme();
 
+  const stepLabels = ["Identidade", "Raça", "Classe", "Antecedente", "Atributos", "Perícias", isCaster ? "Magias" : "Detalhes", "Download"];
+  const progressPct = Math.round(((step + 1) / totalSteps) * 100);
+
+  const buildSummary = [
+    { label: "Raça", value: subracaNome || racaNome || "—" },
+    { label: "Classe", value: subclasseNome ? `${classeNome} (${subclasseNome})` : classeNome || "—" },
+    { label: "Nível", value: String(nivel) },
+    { label: "Antecedente", value: antecedenteNome || "—" },
+  ];
+
   return (
-    <div className="min-h-screen bg-background py-10 px-4">
-      <div className="max-w-3xl mx-auto relative">
-        <div className="absolute right-0 top-0 -mt-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            aria-label="Alternar tema"
-          >
-            {resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </Button>
+    <div className="min-h-screen bg-background text-foreground font-sans">
+      {/* Top Banner Ad */}
+      <div className="hidden md:flex flex-col items-center pt-6 px-4">
+        <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
+        <div
+          data-ad-slot="leaderboard-728x90"
+          className="w-[728px] h-[90px] bg-muted/40 border border-border rounded flex items-center justify-center text-muted-foreground text-sm"
+        >
+          728 x 90
         </div>
-        <header className="mb-8 text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground">Gerador de Personagem D&amp;D 5e</h1>
-          <p className="text-muted-foreground mt-2">Siga os passos — as regras do livro do jogador são aplicadas automaticamente.</p>
-          <div className="mt-4 flex justify-center gap-1">
-            {Array.from({ length: totalSteps }).map((_, i) => (
-              <div key={i} className={`h-1.5 w-10 rounded-full ${i <= step ? "bg-primary" : "bg-muted"}`} />
-            ))}
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        {/* Header */}
+        <header className="flex flex-col md:flex-row items-center justify-between mb-10 gap-6">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 bg-amber-600 rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(217,119,6,0.35)]">
+              <svg className="w-9 h-9 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L4.5 20.29L5.21 21L12 18L18.79 21L19.5 20.29L12 2Z" />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight" style={{ fontFamily: "'Cinzel', serif" }}>MYTHRUNE</h1>
+              <p className="text-xs text-amber-600 dark:text-amber-500 uppercase tracking-widest font-semibold">Forja de Personagens D&amp;D 5e</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="text-center md:text-right max-w-sm hidden sm:block">
+              <h2 className="text-lg font-semibold">Forje sua lenda</h2>
+              <p className="text-sm text-muted-foreground">O gerador 5e mais rápido para a sua próxima campanha.</p>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+              aria-label="Alternar tema"
+            >
+              {resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </Button>
           </div>
         </header>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              {["Identidade", "Raça", "Classe", "Antecedente", "Atributos", "Perícias", isCaster ? "Magias" : "Detalhes", "Detalhes & Download"][step]}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <main className="lg:col-span-8">
+            <div className="bg-card border border-border rounded-xl overflow-hidden shadow-2xl">
+              {/* Wizard Progress */}
+              <div className="flex border-b border-border bg-muted/30 overflow-x-auto">
+                {stepLabels.map((label, i) => (
+                  <button
+                    key={label}
+                    onClick={() => i < step && setStep(i)}
+                    className={`flex-1 min-w-[80px] py-3 text-center border-b-2 transition-colors ${
+                      i === step
+                        ? "border-amber-500"
+                        : i < step
+                        ? "border-transparent opacity-70 hover:opacity-100 cursor-pointer"
+                        : "border-transparent opacity-40 cursor-default"
+                    }`}
+                  >
+                    <span className={`block text-[10px] font-bold uppercase tracking-wider ${i === step ? "text-amber-600 dark:text-amber-500" : "text-muted-foreground"}`}>
+                      Passo {i + 1}
+                    </span>
+                    <span className={`text-xs font-semibold ${i === step ? "text-foreground" : ""}`}>{label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-6 md:p-8 space-y-6">
+                <h3 className="text-2xl font-bold" style={{ fontFamily: "'Cinzel', serif" }}>
+                  {stepLabels[step]}
+                </h3>
+
             {step === 0 && (
               <div className="grid gap-4">
                 <div>
@@ -524,17 +578,112 @@ function Wizard() {
               </div>
             )}
 
-            <div className="flex justify-between pt-4 border-t">
-              <Button variant="outline" disabled={step === 0} onClick={() => setStep(s => s - 1)}>Voltar</Button>
-              {step < totalSteps - 1 ? (
-                <Button disabled={!canNext()} onClick={() => setStep(s => s + 1)}>Próximo</Button>
-              ) : (
-                <Button onClick={handleDownload}>Baixar ficha (JSON)</Button>
-              )}
+                <div className="flex justify-between pt-4 border-t border-border">
+                  <Button variant="outline" disabled={step === 0} onClick={() => setStep(s => s - 1)}>Voltar</Button>
+                  {step < totalSteps - 1 ? (
+                    <Button
+                      disabled={!canNext()}
+                      onClick={() => setStep(s => s + 1)}
+                      className="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold uppercase tracking-wide shadow-[0_4px_0_rgba(180,83,9,1)] active:translate-y-[2px] active:shadow-none"
+                    >
+                      Próximo passo
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={handleDownload}
+                      className="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold uppercase tracking-wide shadow-[0_4px_0_rgba(180,83,9,1)] active:translate-y-[2px] active:shadow-none"
+                    >
+                      Baixar ficha (JSON)
+                    </Button>
+                  )}
+                </div>
+
+                {/* In-Content Ad */}
+                <div
+                  data-ad-slot="in-content-rectangle"
+                  className="bg-muted/30 border border-dashed border-border rounded-lg p-4 flex flex-col items-center"
+                >
+                  <span className="text-[9px] text-muted-foreground uppercase tracking-widest mb-2">Conteúdo patrocinado</span>
+                  <div className="w-full h-20 flex items-center justify-center text-muted-foreground text-sm italic">
+                    Espaço publicitário
+                  </div>
+                </div>
+              </div>
             </div>
-          </CardContent>
-        </Card>
+          </main>
+
+          {/* Sidebar */}
+          <aside className="lg:col-span-4 space-y-6">
+            {/* Sidebar Ad */}
+            <div className="flex flex-col items-center">
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
+              <div
+                data-ad-slot="sidebar-300x250"
+                className="w-[300px] h-[250px] bg-muted/40 border border-border rounded flex items-center justify-center text-muted-foreground text-sm"
+              >
+                300 x 250
+              </div>
+            </div>
+
+            {/* Build Summary */}
+            <div className="bg-card border border-border rounded-xl p-6 shadow-xl">
+              <h4 className="text-sm font-bold text-amber-600 dark:text-amber-500 uppercase tracking-wider mb-4 border-b border-border pb-2">
+                Build atual
+              </h4>
+              <div className="space-y-3 text-sm">
+                <div className="flex justify-between gap-2">
+                  <span className="text-muted-foreground">Nome</span>
+                  <span className="font-medium text-right truncate">{nomePersonagem || "—"}</span>
+                </div>
+                {buildSummary.map(s => (
+                  <div key={s.label} className="flex justify-between gap-2">
+                    <span className="text-muted-foreground">{s.label}</span>
+                    <span className="font-medium text-right truncate">{s.value}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6">
+                <div className="h-2 bg-muted rounded-full overflow-hidden">
+                  <div className="h-full bg-amber-600 transition-all" style={{ width: `${progressPct}%` }} />
+                </div>
+                <span className="text-[10px] text-muted-foreground mt-2 block">
+                  Progresso: {progressPct}%
+                </span>
+              </div>
+            </div>
+
+            {/* Promo */}
+            <div className="bg-gradient-to-br from-indigo-900/30 to-card border border-indigo-500/30 rounded-xl p-6">
+              <h4 className="font-bold mb-2">Mythrune Pro</h4>
+              <p className="text-xs text-muted-foreground mb-4">
+                Exporte PDF, salve múltiplos personagens e remova anúncios.
+              </p>
+              <Button className="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase">
+                Em breve
+              </Button>
+            </div>
+
+            {/* Secondary Ad */}
+            <div className="flex flex-col items-center">
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
+              <div
+                data-ad-slot="sidebar-300x600"
+                className="w-[300px] h-[300px] bg-muted/40 border border-border rounded flex items-center justify-center text-muted-foreground text-sm"
+              >
+                300 x 300
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        {/* Footer */}
+        <footer className="mt-16 pt-8 border-t border-border text-center text-xs text-muted-foreground">
+          <p style={{ fontFamily: "'Cinzel', serif" }} className="text-base mb-2">MYTHRUNE</p>
+          <p>Conteúdo de regras © Wizards of the Coast. Esta ferramenta não é afiliada à WotC.</p>
+          <p className="mt-1">Construído para jogadores, mestres e aventureiros. © {new Date().getFullYear()} Mythrune.</p>
+        </footer>
       </div>
     </div>
   );
 }
+
