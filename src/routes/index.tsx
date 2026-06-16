@@ -201,7 +201,7 @@ function Wizard() {
     <div className="min-h-screen bg-background text-foreground font-sans">
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
-        <header className="flex flex-col md:flex-row items-center justify-between mb-10 gap-6">
+        <header className="flex flex-col md:flex-row items-center justify-between mb-4 gap-6">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 bg-amber-600 rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(217,119,6,0.35)]">
               <svg className="w-9 h-9 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
@@ -209,7 +209,18 @@ function Wizard() {
               </svg>
             </div>
             <div>
-              <h1 className="text-3xl font-bold tracking-tight" style={{ fontFamily: "'Cinzel', serif" }}>MYTHRUNE</h1>
+              <div className="flex justify-between">
+                <h1 className="text-3xl font-bold tracking-tight" style={{ fontFamily: "'Cinzel', serif" }}>MYTHRUNE</h1>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+                  aria-label="Alternar tema"
+                  className="md:hidden"
+                >
+                  {resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                </Button>
+              </div>
               <p className="text-xs text-amber-600 dark:text-amber-500 uppercase tracking-widest font-semibold">Forja de Personagens D&amp;D 5e</p>
             </div>
           </div>
@@ -223,6 +234,7 @@ function Wizard() {
               size="icon"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               aria-label="Alternar tema"
+              className="hidden md:block"
             >
               {resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
@@ -237,6 +249,17 @@ function Wizard() {
             className="w-[728px] h-[90px] bg-muted/40 border border-border rounded flex items-center justify-center text-muted-foreground text-sm"
           >
             728 x 90
+          </div>
+        </div>
+
+        {/* Top Banner Ad */}
+        <div className="flex md:hidden hidden flex-col items-center pb-4 px-4">
+          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
+          <div
+            data-ad-slot="leaderboard-728x90"
+            className="w-[300px] h-[300px] bg-muted/40 border border-border rounded flex items-center justify-center text-muted-foreground text-sm"
+          >
+            300 x 300
           </div>
         </div>
 
@@ -570,7 +593,7 @@ function Wizard() {
                 <div><Label>Aparência</Label><Textarea rows={2} value={aparencia} onChange={e => setAparencia(e.target.value)} /></div>
                 <div><Label>História</Label><Textarea rows={3} value={historia} onChange={e => setHistoria(e.target.value)} /></div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div><Label>Traços de personalidade</Label><Textarea rows={2} value={tracos} onChange={e => setTracos(e.target.value)} /></div>
+                  <div><Label>Personalidade</Label><Textarea rows={2} value={tracos} onChange={e => setTracos(e.target.value)} /></div>
                   <div><Label>Ideais</Label><Textarea rows={2} value={ideais} onChange={e => setIdeais(e.target.value)} /></div>
                   <div><Label>Vínculos</Label><Textarea rows={2} value={vinculos} onChange={e => setVinculos(e.target.value)} /></div>
                   <div><Label>Fraquezas</Label><Textarea rows={2} value={fraquezas} onChange={e => setFraquezas(e.target.value)} /></div>
@@ -593,7 +616,7 @@ function Wizard() {
                       onClick={handleDownload}
                       className="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold uppercase tracking-wide shadow-[0_4px_0_rgba(180,83,9,1)] active:translate-y-[2px] active:shadow-none"
                     >
-                      Baixar ficha (JSON)
+                      Baixar ficha
                     </Button>
                   )}
                 </div>
