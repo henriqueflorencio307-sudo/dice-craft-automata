@@ -88,6 +88,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0F172A" },
+      { property: "og:title", content: "Mythrune — Gerador de Personagem D&D 5e" },
+      { name: "twitter:title", content: "Mythrune — Gerador de Personagem D&D 5e" },
+      { property: "og:description", content: "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download." },
+      { name: "twitter:description", content: "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2dc623e5-0f64-405b-b0d8-41cfe0f7bdc0/id-preview-5b4328e5--2aca0add-1f5c-40a3-9b03-2356708541e7.lovable.app-1781627400841.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2dc623e5-0f64-405b-b0d8-41cfe0f7bdc0/id-preview-5b4328e5--2aca0add-1f5c-40a3-9b03-2356708541e7.lovable.app-1781627400841.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
