@@ -258,7 +258,7 @@ function Wizard() {
         </header>
 
         {/* Top Banner Ad */}
-        {/* <div className="hidden md:flex flex-col items-center pb-4 px-4">
+        <div className="hidden md:flex flex-col items-center pb-4 px-4">
           <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
           <div
             data-ad-slot="leaderboard-728x90"
@@ -266,10 +266,10 @@ function Wizard() {
           >
             728 x 90
           </div>
-        </div> */}
+        </div>
 
         {/* Top Banner Ad */}
-        {/* <div className="flex md:hidden hidden flex-col items-center pb-4 px-4">
+        <div className="flex md:hidden hidden flex-col items-center pb-4 px-4">
           <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
           <div
             data-ad-slot="leaderboard-728x90"
@@ -277,7 +277,7 @@ function Wizard() {
           >
             300 x 300
           </div>
-        </div> */}
+        </div>
 
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -638,7 +638,7 @@ function Wizard() {
                 </div>
 
                 {/* In-Content Ad */}
-                {/* <div
+                <div
                   data-ad-slot="in-content-rectangle"
                   className="bg-muted/30 border border-dashed border-border rounded-lg p-4 flex flex-col items-center"
                 >
@@ -646,7 +646,7 @@ function Wizard() {
                   <div className="w-full h-20 flex items-center justify-center text-muted-foreground text-sm italic">
                     Espaço publicitário
                   </div>
-                </div> */}
+                </div>
               </div>
             </div>
           </main>
@@ -654,7 +654,7 @@ function Wizard() {
           {/* Sidebar */}
           <aside className="lg:col-span-4 space-y-6">
             {/* Sidebar Ad */}
-            {/* <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center">
               <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
               <div
                 data-ad-slot="sidebar-300x250"
@@ -662,7 +662,7 @@ function Wizard() {
               >
                 300 x 250
               </div>
-            </div> */}
+            </div>
 
             {/* Build Summary */}
             <div className="bg-card border border-border rounded-xl p-6 shadow-xl">
@@ -703,7 +703,7 @@ function Wizard() {
             </div> */}
 
             {/* Secondary Ad */}
-            {/* <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center">
               <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Publicidade</span>
               <div
                 data-ad-slot="sidebar-300x600"
@@ -711,7 +711,7 @@ function Wizard() {
               >
                 300 x 300
               </div>
-            </div> */}
+            </div>
           </aside>
         </div>
 
