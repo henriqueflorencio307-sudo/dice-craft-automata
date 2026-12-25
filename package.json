@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "deploy": "vite build && rd /s /q .wrangler & cd .output/server && wrangler deploy",
+    "deploy": "vite build && (if exist .wrangler rd /s /q .wrangler) && cd .output/server && npx wrangler deploy",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
