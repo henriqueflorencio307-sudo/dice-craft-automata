@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "@/hooks/use-theme";
 
-
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -80,8 +79,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Mythrune — Gerador de Personagem D&D 5e" },
-      { name: "description", content: "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download." },
-      { name: "keywords", content: "D&D 5e, gerador de personagem, RPG, ficha de personagem, dungeons and dragons, Livro do Jogador" },
+      {
+        name: "description",
+        content:
+          "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download.",
+      },
+      {
+        name: "keywords",
+        content:
+          "D&D 5e, gerador de personagem, RPG, ficha de personagem, dungeons and dragons, Livro do Jogador",
+      },
       { name: "robots", content: "index, follow" },
       { property: "og:site_name", content: "Mythrune" },
       { property: "og:type", content: "website" },
@@ -90,10 +97,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#0F172A" },
       { property: "og:title", content: "Mythrune — Gerador de Personagem D&D 5e" },
       { name: "twitter:title", content: "Mythrune — Gerador de Personagem D&D 5e" },
-      { property: "og:description", content: "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download." },
-      { name: "twitter:description", content: "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2dc623e5-0f64-405b-b0d8-41cfe0f7bdc0/id-preview-5b4328e5--2aca0add-1f5c-40a3-9b03-2356708541e7.lovable.app-1781627400841.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2dc623e5-0f64-405b-b0d8-41cfe0f7bdc0/id-preview-5b4328e5--2aca0add-1f5c-40a3-9b03-2356708541e7.lovable.app-1781627400841.png" },
+      {
+        property: "og:description",
+        content:
+          "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Crie personagens de D&D 5e automaticamente seguindo as regras do Livro do Jogador. Raças, classes, magias e ficha pronta para download.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2dc623e5-0f64-405b-b0d8-41cfe0f7bdc0/id-preview-5b4328e5--2aca0add-1f5c-40a3-9b03-2356708541e7.lovable.app-1781627400841.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2dc623e5-0f64-405b-b0d8-41cfe0f7bdc0/id-preview-5b4328e5--2aca0add-1f5c-40a3-9b03-2356708541e7.lovable.app-1781627400841.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -138,6 +161,11 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6641669376224020"
+          crossOrigin="anonymous"
+        ></script>
       </head>
       <body>
         {children}
