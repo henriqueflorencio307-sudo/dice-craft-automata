@@ -225,7 +225,7 @@ export interface PdfField {
   type: "text" | "checkbox";
 }
 
-export const FIELD_MAP: Record<keyof CharacterSheet, PdfField | PdfField[]> = {
+export const FIELD_MAP: Partial<Record<keyof CharacterSheet, PdfField | PdfField[]>> = {
   // ── Identidade ─────────────────────────────────────────────────────────────
   nomePersonagem:          { field: "Campo de Texto0",  type: "text" },
   classeENivel:            { field: "Campo de Texto8",  type: "text" },
@@ -371,12 +371,12 @@ export const FIELD_MAP: Record<keyof CharacterSheet, PdfField | PdfField[]> = {
   corCabelo:               { field: "Campo de Texto88", type: "text" },
 
   // ── Página 2: Backstory ────────────────────────────────────────────────────
-  aparenciaPersonagem:     { field: "Campo de Texto15", type: "text" },
+  // aparenciaPersonagem não tem campo de texto no PDF: fillSheet cria um
   historiaPersonagem:      { field: "Campo de Texto17",  type: "text" },
   nomeAliado:              { field: "Campo de Texto18",  type: "text" },
   aliadosOrganizacoes:     { field: "Campo de Texto209",  type: "text" },
-  caracteristicasTalentos2: { field: "Campo de Texto16", type: "text" },
-  tesouros:                { field: "Campo de Texto16",  type: "text" }, // mesmo bloco
+  caracteristicasTalentos2: { field: "Campo de Texto15", type: "text" },
+  tesouros:                { field: "Campo de Texto16",  type: "text" },
 
   // ── Página 3: Cabeçalho conjuração ────────────────────────────────────────
   classeConjuradora:       { field: "Campo de Texto19",  type: "text" },
@@ -384,66 +384,7 @@ export const FIELD_MAP: Record<keyof CharacterSheet, PdfField | PdfField[]> = {
   cdEvitarMagias:          { field: "Campo de Texto21",  type: "text" },
   modificadorAtaqueMagico: { field: "Campo de Texto22",  type: "text" },
 
-  // ── Truques (8 linhas: 134-141) ────────────────────────────────────────────
-  truques: [
-    { field: "Campo de Texto134", type: "text" },
-    { field: "Campo de Texto135", type: "text" },
-    { field: "Campo de Texto136", type: "text" },
-    { field: "Campo de Texto137", type: "text" },
-    { field: "Campo de Texto138", type: "text" },
-    { field: "Campo de Texto139", type: "text" },
-    { field: "Campo de Texto140", type: "text" },
-    { field: "Campo de Texto141", type: "text" },
-  ],
-
-  // ── Nível 1 (espaços + ~13 magias com checkbox prep) ──────────────────────
-  magia1TotalEspacos:  { field: "Campo de Texto104", type: "text" },
-  magia1EspacosUsados: { field: "Campo de Texto103", type: "text" },
-  magia1Lista: [
-    { field: "Campo de Texto109", type: "text" },
-    { field: "Campo de Texto110", type: "text" },
-    { field: "Campo de Texto111", type: "text" },
-    { field: "Campo de Texto112", type: "text" },
-    { field: "Campo de Texto113", type: "text" },
-    { field: "Campo de Texto114", type: "text" },
-    { field: "Campo de Texto115", type: "text" },
-    { field: "Campo de Texto116", type: "text" },
-    { field: "Campo de Texto117", type: "text" },
-    { field: "Campo de Texto118", type: "text" },
-    { field: "Campo de Texto119", type: "text" },
-    { field: "Campo de Texto120", type: "text" },
-    // checkboxes prep: Caixa de Seleção110-122
-  ],
-
-  // ── Nível 2 ────────────────────────────────────────────────────────────────
-  magia2TotalEspacos:  { field: "Campo de Texto92", type: "text" },  // reaproveitado
-  magia2EspacosUsados: { field: "Campo de Texto91", type: "text" },
-  magia2Lista: [],
-
-  // ── Nível 3 ────────────────────────────────────────────────────────────────
-  magia3TotalEspacos:  { field: "Campo de Texto91", type: "text" },
-  magia3EspacosUsados: { field: "Campo de Texto91", type: "text" },
-  magia3Lista: [],
-
-  // Níveis 4-9 seguem o mesmo padrão visual (campos 95-101, listas 163-208)
-  magia4TotalEspacos:  { field: "Campo de Texto95", type: "text" },
-  magia4EspacosUsados: { field: "Campo de Texto96", type: "text" },
-  magia4Lista: [],
-  magia5TotalEspacos:  { field: "Campo de Texto97", type: "text" },
-  magia5EspacosUsados: { field: "Campo de Texto98", type: "text" },
-  magia5Lista: [],
-  magia6TotalEspacos:  { field: "Campo de Texto99", type: "text" },
-  magia6EspacosUsados: { field: "Campo de Texto100", type: "text" },
-  magia6Lista: [],
-  magia7TotalEspacos:  { field: "Campo de Texto101", type: "text" },
-  magia7EspacosUsados: { field: "Campo de Texto102", type: "text" },
-  magia7Lista: [],
-  magia8TotalEspacos:  { field: "Campo de Texto105", type: "text" },
-  magia8EspacosUsados: { field: "Campo de Texto106", type: "text" },
-  magia8Lista: [],
-  magia9TotalEspacos:  { field: "Campo de Texto107", type: "text" },
-  magia9EspacosUsados: { field: "Campo de Texto108", type: "text" },
-  magia9Lista: [],
+  // Truques e magias: ver CANTRIP_FIELDS e SPELL_LEVEL_MAP
 };
 
 // ── Mapeamento detalhado de magias por nível ──────────────────────────────────
@@ -641,6 +582,7 @@ export const SPELL_LEVEL_MAP: Record<number, SpellLevelMap> = {
       "Caixa de Seleção93",
       "Caixa de Seleção94",
       "Caixa de Seleção95",
+      "Caixa de Seleção96",
     ],
   },
   7: {

@@ -1,18 +1,3 @@
-/**
- * dnd-filler — Preenchedor de ficha D&D 5e (PT-BR)
- *
- * Uso:
- *   npx ts-node fillSheet.ts <personagem.json> [saida.pdf]
- *   npx ts-node fillSheet.ts --exemplo           → gera exemplo.json + ficha-exemplo.pdf
- *
- * O script:
- *  1. Lê o JSON do personagem
- *  2. Calcula automaticamente modificadores de atributo, bônus de proficiência,
- *     salvaguardas e perícias se não fornecidos
- *  3. Preenche todos os campos mapeados no PDF
- *  4. Mantém o PDF editável (campos não são achatados)
- */
-
 import { PDFDocument, PDFCheckBox, PDFTextField } from "pdf-lib";
 import { CharacterSheet, FIELD_MAP, SPELL_LEVEL_MAP, CANTRIP_FIELDS, PdfField } from "./fieldMap";
 
@@ -153,25 +138,39 @@ const SMALL_FONT_FIELDS = new Set([
   "Campo de Texto209",
 ]);
 
-async function setField(
+/** Maior fonte (8 a 5) em que o texto livre cabe na caixa. */
+function fitFontSize(field: PDFTextField, text: string): number {
+  const { width, height } = field.acroField.getWidgets()[0].getRectangle();
+  for (const size of [8, 7, 6]) {
+    const porLinha = width / (size * 0.5);
+    const linhas = text.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / porLinha)), 0);
+    if (linhas * size * 1.2 <= height) return size;
+  }
+  return 5;
+}
+
+const SPELL_LINES = new Set([...CANTRIP_FIELDS, ...Object.values(SPELL_LEVEL_MAP).flatMap((m) => m.linhas)]);
+
+// A fonte padrão do PDF só aceita WinAnsi: um emoji no nome derrubaria o arquivo inteiro.
+const toWinAnsi = (s: string) =>
+  s.normalize("NFC").replace(/[^\n\x20-\x7E\xA0-\xFF–—‘’“”•…€]/gu, "").replace(/ {2,}/g, " ");
+
+function setField(
   form: ReturnType<PDFDocument["getForm"]>,
   fieldName: string,
   value: string | boolean,
 ) {
-  try {
-    const field = form.getField(fieldName);
-    if (typeof value === "boolean") {
-      if (field instanceof PDFCheckBox) {
-        value ? field.check() : field.uncheck();
-      }
-    } else {
-      if (field instanceof PDFTextField) {
-        if (SMALL_FONT_FIELDS.has(fieldName)) field.setFontSize(8);
-        field.setText(value);
-      }
+  const field = form.getFieldMaybe(fieldName);
+  if (typeof value === "boolean") {
+    if (field instanceof PDFCheckBox) {
+      if (value) field.check();
+      else field.uncheck();
     }
-  } catch {
-    if (process.env.DEBUG) console.warn(`  [aviso] Campo não encontrado: ${fieldName}`);
+  } else if (field instanceof PDFTextField) {
+    const text = toWinAnsi(value);
+    if (SMALL_FONT_FIELDS.has(fieldName)) field.setFontSize(fitFontSize(field, text));
+    else if (SPELL_LINES.has(fieldName)) field.setFontSize(8);
+    field.setText(text);
   }
 }
 
@@ -183,14 +182,11 @@ export async function fillSheet(
     throw new Error(`PDF template não encontrado`);
   }
 
-  console.log("📄 Carregando template...");
   const pdf = await PDFDocument.load(pdfBytes);
   const form = pdf.getForm();
 
-  console.log("🧮 Calculando campos derivados...");
   const char = autoComplete(characterData);
 
-  console.log("✍️  Preenchendo campos...");
 
   // ── Campos simples via FIELD_MAP ─────────────────────────────────────────
   for (const [key, mapping] of Object.entries(FIELD_MAP)) {
@@ -203,14 +199,7 @@ export async function fillSheet(
       if (typeof value === "number") {
         const fields = mapping as PdfField[];
         for (let i = 0; i < fields.length; i++) {
-          await setField(form, fields[i].field, i < value);
-        }
-      }
-      // Caso especial: truques (Array<PdfField>, valor string[])
-      else if (Array.isArray(value)) {
-        const fields = mapping as PdfField[];
-        for (let i = 0; i < Math.min(fields.length, value.length); i++) {
-          await setField(form, fields[i].field, String(value[i]));
+          setField(form, fields[i].field, i < value);
         }
       }
       continue;
@@ -219,16 +208,26 @@ export async function fillSheet(
     // Campo único
     const pdfField = mapping as PdfField;
     if (pdfField.type === "checkbox") {
-      await setField(form, pdfField.field, Boolean(value));
+      setField(form, pdfField.field, Boolean(value));
     } else {
-      await setField(form, pdfField.field, String(value));
+      setField(form, pdfField.field, String(value));
     }
+  }
+
+  // O quadro "Aparência" do PDF só aceita imagem, então criamos um campo de texto sobre ele
+  if (char.aparenciaPersonagem) {
+    const field = form.createTextField("Aparencia");
+    field.enableMultiline();
+    field.addToPage(pdf.getPage(1), { x: 32, y: 440, width: 163, height: 200, borderWidth: 0, borderColor: undefined, backgroundColor: undefined });
+    const text = toWinAnsi(char.aparenciaPersonagem);
+    field.setFontSize(fitFontSize(field, text));
+    field.setText(text);
   }
 
   // ── Truques ──────────────────────────────────────────────────────────────
   if (char.truques) {
     for (let i = 0; i < Math.min(CANTRIP_FIELDS.length, char.truques.length); i++) {
-      await setField(form, CANTRIP_FIELDS[i], char.truques[i]);
+      setField(form, CANTRIP_FIELDS[i], char.truques[i]);
     }
   }
 
@@ -242,106 +241,20 @@ export async function fillSheet(
     // Espaços
     const totalKey = `magia${lvl}TotalEspacos` as keyof CharacterSheet;
     const usadosKey = `magia${lvl}EspacosUsados` as keyof CharacterSheet;
-    if (char[totalKey]) await setField(form, spellMap.totalEspacos, String(char[totalKey]));
-    if (char[usadosKey]) await setField(form, spellMap.espacosUsados, String(char[usadosKey]));
+    if (char[totalKey]) setField(form, spellMap.totalEspacos, String(char[totalKey]));
+    if (char[usadosKey]) setField(form, spellMap.espacosUsados, String(char[usadosKey]));
 
     // Lista de magias
     if (spells) {
       for (let i = 0; i < Math.min(spellMap.linhas.length, spells.length); i++) {
-        await setField(form, spellMap.linhas[i], spells[i].nome);
+        setField(form, spellMap.linhas[i], spells[i].nome);
         if (spells[i].prepared !== undefined && spellMap.checkboxes[i]) {
-          await setField(form, spellMap.checkboxes[i], !!spells[i].prepared);
+          setField(form, spellMap.checkboxes[i], !!spells[i].prepared);
         }
       }
     }
   }
 
-  console.log("💾 Salvando...");
 
-  const outputBytes = await pdf.save();
-  
-  return outputBytes
-}
-
-// ─── Exemplo de personagem ────────────────────────────────────────────────────
-
-function gerarExemplo(): CharacterSheet {
-  return {
-    // Identidade
-    nomePersonagem: "Aldric Ferroforte",
-    classeENivel: "Guerreiro 5",
-    antecedente: "Soldado",
-    nomeJogador: "Jogador",
-    raca: "Humano",
-    alinhamento: "Leal e Bom",
-    pontosExperiencia: 6500,
-
-    // Atributos (modificadores calculados automaticamente)
-    forca: 18,
-    destreza: 14,
-    constituicao: 16,
-    inteligencia: 10,
-    sabedoria: 12,
-    carisma: 8,
-
-    // Combate
-    classeArmadura: 17,
-    deslocamento: 9, // metros (5e BR: 9m)
-    pontosVidaMaximos: 52,
-    pontosVidaAtuais: 52,
-    dadoVida: "5d10",
-    salvaguardaMorteSucessos: 0,
-    salvaguardaMorteFalhas: 0,
-
-    // Proficiências de salvaguarda
-    profSalvForca: true,
-    profSalvConstituicao: true,
-
-    // Proficiências de perícia
-    profAtletismo: true,
-    profIntimidacao: true,
-    profHistoria: true,
-    profPercepcao: true,
-
-    // Ataques
-    ataque1Nome: "Espada Longa +1",
-    ataque1Bonus: "+8",
-    ataque1DanoTipo: "1d8+5 / Cortante",
-    ataque2Nome: "Arco Longo",
-    ataque2Bonus: "+5",
-    ataque2DanoTipo: "1d8+2 / Perfurante",
-    ataque3Nome: "Ataque Extra",
-    ataque3Bonus: "+8",
-    ataque3DanoTipo: "1d8+5 / Cortante",
-
-    // Moedas
-    moedaPC: 0,
-    moedaPP: 50,
-    moedaPE: 0,
-    moedaPO: 120,
-    moedaPL: 5,
-
-    // Traços
-    tracosPersonalidade: "Sou direto e honesto. Prefiro a ação às palavras.",
-    ideais: "Proteção: Defendo os fracos e inocentes acima de tudo.",
-    vinculos: "Devo lealdade eterna à minha ordem militar.",
-    fraquezas: "Tenho dificuldade em confiar em pessoas que não provaram seu valor.",
-
-    // Texto livre
-    outrosProficienciasIdiomas: "Armaduras: todas | Armas: todas\nIdiomas: Comum, Élfico",
-    equipamento:
-      "Cota de malha +1, escudo, espada longa +1, arco longo, 20 flechas, mochila de aventureiro",
-    caracteristicasTalentos:
-      "Ataque Extra (2 ataques por ação)\nAção Surpreendente\nEstilo de Combate: Defesa (+1 CA com armadura)\nSegundo Fôlego (1d10+5)\nAcção Adicional\nFeitiço de nível 0: Mão Mágica",
-
-    // Página 2
-    idade: 32,
-    altura: "1,85m",
-    peso: "95kg",
-    corOlhos: "Azul-aço",
-    corPele: "Bronzeada",
-    corCabelo: "Castanho",
-    historiaPersonagem:
-      "Nascido em uma família de ferreiros, Aldric sempre foi atraído pela arte da guerra. Aos 16 anos se alistou na Guarda Real de Neverwinter...",
-  };
+  return pdf.save();
 }

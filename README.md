@@ -166,6 +166,17 @@ Será necessário acesso ao perfil do Cloudflare para fazer o deploy então pode
 
 ---
 
+## 🔎 Domínio, SEO e anúncios
+
+Tudo fica em `src/lib/site.ts`:
+
+* `SITE_URL`: domínio público. Alimenta canonical, sitemap, robots e Open Graph.
+* `AD_SLOTS`: IDs dos blocos do AdSense. Um ID vazio esconde o espaço.
+
+O `public/ads.txt` precisa ter o mesmo publisher de `ADSENSE_CLIENT`.
+
+---
+
 ## ✨ Principais Recursos
 
 * Renderização moderna com React 19

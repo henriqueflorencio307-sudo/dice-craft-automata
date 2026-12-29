@@ -1,49 +1,31 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light" | "dark" | "system";
+type Theme = "light" | "dark";
 
-const ThemeContext = createContext<{
-  theme: Theme;
-  resolvedTheme: "light" | "dark";
-  setTheme: (t: Theme) => void;
-}>({
-  theme: "system",
+const ThemeContext = createContext<{ resolvedTheme: Theme; setTheme: (t: Theme) => void }>({
   resolvedTheme: "light",
   setTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [resolved, setResolved] = useState<"light" | "dark">("light");
+  const [resolvedTheme, setResolved] = useState<Theme>("light");
 
+  // O script inline em __root.tsx já aplicou a classe antes da primeira pintura
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("theme") as Theme | null;
-      if (saved) setThemeState(saved);
-    } catch {
-      // ignore
-    }
+    setResolved(document.documentElement.classList.contains("dark") ? "dark" : "light");
   }, []);
 
-  useEffect(() => {
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = theme === "dark" || (theme === "system" && systemDark);
-    setResolved(isDark ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", isDark);
+  const setTheme = (t: Theme) => {
+    setResolved(t);
+    document.documentElement.classList.toggle("dark", t === "dark");
     try {
-      localStorage.setItem("theme", theme);
+      localStorage.setItem("theme", t);
     } catch {
       // ignore
     }
-  }, [theme]);
+  };
 
-  return (
-    <ThemeContext.Provider
-      value={{ theme, resolvedTheme: resolved, setTheme: setThemeState }}
-    >
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ resolvedTheme, setTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export const useTheme = () => useContext(ThemeContext);
